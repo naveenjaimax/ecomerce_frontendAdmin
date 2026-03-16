@@ -56,6 +56,22 @@
   --table-header-hover: #ff5bb0;
   --table-row-hover: #222222;
 
+  /* ========================
+     STATUS COLORS
+  ======================== */
+
+  --status-pending:          #f59e0b;
+  --status-confirmed:        #3b82f6;
+  --status-processing:       #6366f1;
+  --status-shipped:          #8b5cf6;
+  --status-delivered:        #10b981;
+  --status-cancelled:        #ef4444;
+  --status-return-requested: #f97316;
+  --status-returned:         #6b7280;
+  --status-active:           #10b981;
+  --status-refunded:         #8b5cf6;
+  --status-not-applicable:   #6b7280;
+
   --font-brand: "Dancing Script", cursive;
   --font-brand-secondary: "Noto Rashi Hebrew", sans-serif;
   /* --font-main: "Inter", sans-serif; */
@@ -67,7 +83,7 @@ body {
   background: var(--bg-main);
   color: var(--text-primary);
   font-family: var(--font-main);
-   scroll-behavior: smooth;
+  scroll-behavior: smooth;
 }
 
 /* ========================
@@ -170,6 +186,60 @@ body {
 .table tbody tr:last-child td {
   border-bottom: none;
 }
+
+/* ========================
+   STATUS BADGE
+======================== */
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: capitalize;
+  white-space: nowrap;
+}
+
+.status-badge.status-pending          { background: rgba(245, 158,  11, 0.13); color: var(--status-pending);          border: 1px solid rgba(245, 158,  11, 0.3); }
+.status-badge.status-confirmed        { background: rgba( 59, 130, 246, 0.13); color: var(--status-confirmed);        border: 1px solid rgba( 59, 130, 246, 0.3); }
+.status-badge.status-processing       { background: rgba( 99, 102, 241, 0.13); color: var(--status-processing);       border: 1px solid rgba( 99, 102, 241, 0.3); }
+.status-badge.status-shipped          { background: rgba(139,  92, 246, 0.13); color: var(--status-shipped);          border: 1px solid rgba(139,  92, 246, 0.3); }
+.status-badge.status-delivered        { background: rgba( 16, 185, 129, 0.13); color: var(--status-delivered);        border: 1px solid rgba( 16, 185, 129, 0.3); }
+.status-badge.status-cancelled        { background: rgba(239,  68,  68, 0.13); color: var(--status-cancelled);        border: 1px solid rgba(239,  68,  68, 0.3); }
+.status-badge.status-return-requested { background: rgba(249, 115,  22, 0.13); color: var(--status-return-requested); border: 1px solid rgba(249, 115,  22, 0.3); }
+.status-badge.status-returned         { background: rgba(107, 114, 128, 0.13); color: var(--status-returned);         border: 1px solid rgba(107, 114, 128, 0.3); }
+.status-badge.status-active           { background: rgba( 16, 185, 129, 0.13); color: var(--status-active);           border: 1px solid rgba( 16, 185, 129, 0.3); }
+.status-badge.status-refunded         { background: rgba(139,  92, 246, 0.13); color: var(--status-refunded);         border: 1px solid rgba(139,  92, 246, 0.3); }
+.status-badge.status-not-applicable   { background: rgba(107, 114, 128, 0.13); color: var(--status-not-applicable);   border: 1px solid rgba(107, 114, 128, 0.3); }
+
+/* ========================
+   STATUS BUTTON
+   (used in order detail panel to change order status)
+======================== */
+
+.status-btn {
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  text-transform: capitalize;
+  background: var(--btn-secondary);
+  color: var(--text-secondary);
+  border: 1px solid var(--border-color);
+  transition: 0.15s ease;
+}
+
+.status-btn.active.status-pending          { background: rgba(245, 158,  11, 0.2); color: var(--status-pending);          border-color: var(--status-pending); }
+.status-btn.active.status-confirmed        { background: rgba( 59, 130, 246, 0.2); color: var(--status-confirmed);        border-color: var(--status-confirmed); }
+.status-btn.active.status-processing       { background: rgba( 99, 102, 241, 0.2); color: var(--status-processing);       border-color: var(--status-processing); }
+.status-btn.active.status-shipped          { background: rgba(139,  92, 246, 0.2); color: var(--status-shipped);          border-color: var(--status-shipped); }
+.status-btn.active.status-delivered        { background: rgba( 16, 185, 129, 0.2); color: var(--status-delivered);        border-color: var(--status-delivered); }
+.status-btn.active.status-cancelled        { background: rgba(239,  68,  68, 0.2); color: var(--status-cancelled);        border-color: var(--status-cancelled); }
+.status-btn.active.status-return-requested { background: rgba(249, 115,  22, 0.2); color: var(--status-return-requested); border-color: var(--status-return-requested); }
+.status-btn.active.status-returned         { background: rgba(107, 114, 128, 0.2); color: var(--status-returned);         border-color: var(--status-returned); }
 
 /* ========================
    CUSTOM SCROLLBAR

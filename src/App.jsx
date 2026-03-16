@@ -10,7 +10,7 @@ import CMS from "./pages/cms/CMS"
 import Categories from "./pages/category/Categories"
 import Media from "./pages/media/Media"
 
-import Login from "./pages/auth/Login"
+import Login from "./features/auth/Login"
 import ProtectedRoute from "./components/auth/ProtectedRoute";
 
 function App() {

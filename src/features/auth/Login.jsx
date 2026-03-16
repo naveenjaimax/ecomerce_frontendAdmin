@@ -2,9 +2,9 @@ import { Formik, Form, Field, ErrorMessage } from "formik";
 import { toFormikValidationSchema } from "zod-formik-adapter";
 import { z } from "zod";
 
-import { useLoginMutation } from "../../features/auth/authApiSlice";
+import { useLoginMutation } from "./authApiSlice";
 import { useDispatch } from "react-redux";
-import { setCredentials } from "../../features/auth/authSlice";
+import { setCredentials } from "./authSlice";
 
 import { useNavigate } from "react-router-dom";
 import { useState } from "react";
@@ -33,10 +33,10 @@ const Login = () => {
 
     try {
 
-      const res = await login({...values, role: 0}).unwrap();
+      const res = await login({ ...values, role: 0 }).unwrap();
 
       dispatch(setCredentials(res.data));
-      
+
       navigate("/");
 
     } catch (err) {
