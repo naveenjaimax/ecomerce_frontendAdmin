@@ -3998,7 +3998,7 @@ import "../../styles/theme.css";
 import Pagination from  "../pagination/pagination.jsx"
 import {
   useAdminGetAllProductsQuery,
-  useGetLowStockProductsQuery,
+  // useGetLowStockProductsQuery,
   useCreateProductMutation,
   useUpdateProductMutation,
   useDeleteProductMutation,
@@ -4446,7 +4446,7 @@ function ProductForm({ initial, onSubmit, onClose, loading, categories = [] }) {
             <FieldWrap label="MRP"><ThemedInput type="number" value={newV.mrp} onChange={setN("mrp")} placeholder="999" /></FieldWrap>
             <FieldWrap label="Price"><ThemedInput type="number" value={newV.price} onChange={setN("price")} placeholder="799" /></FieldWrap>
             <FieldWrap label="Stock Qty"><ThemedInput type="number" value={newV.stockQty} onChange={setN("stockQty")} placeholder="50" /></FieldWrap>
-            <FieldWrap label="Low Stock Threshold"><ThemedInput type="number" value={newV.lowStockThreshold} onChange={setN("lowStockThreshold")} placeholder="5" /></FieldWrap>
+            {/* <FieldWrap label="Low Stock Threshold"><ThemedInput type="number" value={newV.lowStockThreshold} onChange={setN("lowStockThreshold")} placeholder="5" /></FieldWrap> */}
           </div>
 
           {variantError && (
@@ -4503,7 +4503,7 @@ function ProductForm({ initial, onSubmit, onClose, loading, categories = [] }) {
                         <td>{cellInput("mrp", "number", "MRP")}</td>
                         <td>{cellInput("price", "number", "Price")}</td>
                         <td>{cellInput("stockQty", "number", "Stock")}</td>
-                        <td>{cellInput("lowStockThreshold", "number", "Min")}</td>
+                        {/* <td>{cellInput("lowStockThreshold", "number", "Min")}</td> */}
                         <td>
                           <button type="button"
                             onClick={() => setVariants((vl) => vl.filter((_, idx) => idx !== i))}
@@ -4615,53 +4615,53 @@ function ProductForm({ initial, onSubmit, onClose, loading, categories = [] }) {
 /* ════════════════════════════════════════════════════
    LOW STOCK MODAL
 ════════════════════════════════════════════════════ */
-function LowStockModal({ data, onClose }) {
-  return (
-    <Modal title="Low Stock Products" onClose={onClose}>
-      {!data?.length ? (
-        <p className="text-center text-sm py-10" style={{ color: "var(--text-muted)" }}>
-          All products are well stocked!
-        </p>
-      ) : (
-        <div className="overflow-x-auto rounded-lg" style={{ border: "1px solid var(--border-color)" }}>
-          <table className="table">
-            <thead>
-              <tr>{["Product", "SKU", "Size", "Colour", "Stock", "Threshold"].map((h) => <th key={h}>{h}</th>)}</tr>
-            </thead>
-            <tbody>
-              {data.flatMap((p) =>
-                p.variants
-                  .filter((v) => v.stockQty <= v.lowStockThreshold)
-                  .map((v, i) => (
-                    <tr key={`${p._id}-${i}`}>
-                      <td className="font-semibold" style={{ color: "var(--text-primary)" }}>{p.name}</td>
-                      <td style={{ color: "var(--text-muted)", fontFamily: "monospace" }}>{v.sku}</td>
-                      <td>{v.size}</td>
-                      <td>
-                        <span className="flex items-center gap-1.5">
-                          <span className="w-3 h-3 rounded-full"
-                            style={{ background: v.hex, border: "1px solid var(--border-color)" }} />
-                          {v.colour}
-                        </span>
-                      </td>
-                      <td className="font-bold" style={{ color: "var(--status-cancelled)" }}>{v.stockQty}</td>
-                      <td className="font-semibold" style={{ color: "var(--status-pending)" }}>{v.lowStockThreshold}</td>
-                    </tr>
-                  ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      )}
-      <div className="flex justify-end pt-5 mt-5" style={{ borderTop: "1px solid var(--border-color)" }}>
-        <button type="button" onClick={onClose} className="btn-secondary"
-          style={{ padding: "8px 20px", borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
-          Close
-        </button>
-      </div>
-    </Modal>
-  );
-}
+// function LowStockModal({ data, onClose }) {
+//   return (
+//     <Modal title="Low Stock Products" onClose={onClose}>
+//       {!data?.length ? (
+//         <p className="text-center text-sm py-10" style={{ color: "var(--text-muted)" }}>
+//           All products are well stocked!
+//         </p>
+//       ) : (
+//         <div className="overflow-x-auto rounded-lg" style={{ border: "1px solid var(--border-color)" }}>
+//           <table className="table">
+//             <thead>
+//               <tr>{["Product", "SKU", "Size", "Colour", "Stock", "Threshold"].map((h) => <th key={h}>{h}</th>)}</tr>
+//             </thead>
+//             <tbody>
+//               {data.flatMap((p) =>
+//                 p.variants
+//                   // .filter((v) => v.stockQty <= v.lowStockThreshold)
+//                   .map((v, i) => (
+//                     <tr key={`${p._id}-${i}`}>
+//                       <td className="font-semibold" style={{ color: "var(--text-primary)" }}>{p.name}</td>
+//                       <td style={{ color: "var(--text-muted)", fontFamily: "monospace" }}>{v.sku}</td>
+//                       <td>{v.size}</td>
+//                       <td>
+//                         <span className="flex items-center gap-1.5">
+//                           <span className="w-3 h-3 rounded-full"
+//                             style={{ background: v.hex, border: "1px solid var(--border-color)" }} />
+//                           {v.colour}
+//                         </span>
+//                       </td>
+//                       <td className="font-bold" style={{ color: "var(--status-cancelled)" }}>{v.stockQty}</td>
+//                       {/* <td className="font-semibold" style={{ color: "var(--status-pending)" }}>{v.lowStockThreshold}</td> */}
+//                     </tr>
+//                   ))
+//               )}
+//             </tbody>
+//           </table>
+//         </div>
+//       )}
+//       <div className="flex justify-end pt-5 mt-5" style={{ borderTop: "1px solid var(--border-color)" }}>
+//         <button type="button" onClick={onClose} className="btn-secondary"
+//           style={{ padding: "8px 20px", borderRadius: 8, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
+//           Close
+//         </button>
+//       </div>
+//     </Modal>
+//   );
+// }
 
 /* ════════════════════════════════════════════════════
    DELETE / TOGGLE MODAL
@@ -4736,7 +4736,7 @@ const Products = () => {
   const [toast,        setToast]        = useState("");
 
   const { data, isLoading, isError } = useAdminGetAllProductsQuery({ page, limit: 10, status: statusFilter || undefined });
-  const { data: lowStockRes }        = useGetLowStockProductsQuery();
+  // const { data: lowStockRes }        = useGetLowStockProductsQuery();
   const { data: categoriesRes }      = useGetCategoriesQuery();
 
   const [createProduct, { isLoading: creating }] = useCreateProductMutation();
@@ -4745,7 +4745,7 @@ const Products = () => {
 
   const products   = data?.data?.products   || [];
   const pagination = data?.data?.pagination || {};
-  const lowStock   = lowStockRes?.data       || [];
+  // const lowStock   = lowStockRes?.data       || [];
   const categories = categoriesRes?.data || [];
 
   const showToast  = (msg) => { setToast(msg); setTimeout(() => setToast(""), 3000); };
@@ -4792,7 +4792,7 @@ const Products = () => {
             { label: "Total Products",   value: pagination.total || 0, color: "var(--text-primary)",    action: null },
             { label: "In Stock",         value: inStock,               color: "#ff3da0", action: null },
             { label: "Out of Stock",     value: outOfStock,            color: "var(--status-cancelled)", action: null },
-            { label: "Low Stock Alerts", value: lowStock.length,       color: "var(--status-pending)",   action: () => setModal("lowstock") },
+            // { label: "Low Stock Alerts", value: lowStock.length,       color: "var(--status-pending)",   action: () => setModal("lowstock") },
           ].map(({ label, value, color, action }) => (
             <div key={label} className="surface rounded-xl p-4 md:p-5"
               style={{ cursor: action ? "pointer" : "default" }}
@@ -5031,7 +5031,7 @@ const Products = () => {
         </Modal>
       )}
       {modal === "delete"   && selected && <DeleteModal product={selected} onConfirm={handleDelete} onClose={closeModal} loading={deleting} />}
-      {modal === "lowstock" && <LowStockModal data={lowStock} onClose={closeModal} />}
+      {/* {modal === "lowstock" && <LowStockModal data={lowStock} onClose={closeModal} />} */}
     </>
   );
 };
